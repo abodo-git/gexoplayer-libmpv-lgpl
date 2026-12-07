@@ -12,6 +12,10 @@ ExternalProject_Add(mpv
         mujs
         libplacebo
     GIT_REPOSITORY https://github.com/mpv-player/mpv.git
+    # GexoPlayer: pinned to the v0.37.0 release. Upstream tracks mpv master, so
+    # two builds of the same commit of this repo can produce different DLLs - a
+    # binary we ship has to be reproducible from the source we publish.
+    GIT_TAG 818ce7c51a6b9179307950e919983e0909942098
     SOURCE_DIR ${SOURCE_LOCATION}
     GIT_CLONE_FLAGS "--filter=tree:0"
     UPDATE_COMMAND ""

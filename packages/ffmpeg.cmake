@@ -169,6 +169,11 @@ ExternalProject_Add(ffmpeg
 
         --enable-filter=overlay
         --enable-filter=equalizer
+        # GexoPlayer: astats is what the level meter reads. It is LGPL, so
+        # --disable-gpl above stays as it is. One filter, because one is what
+        # the player exposes: a filter nobody draws with is dead weight in a
+        # binary we ship, and adding one later should mean saying what draws it.
+        --enable-filter=astats
 
         --enable-protocol=async
         --enable-protocol=cache
